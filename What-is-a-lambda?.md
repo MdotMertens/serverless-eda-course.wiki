@@ -3,7 +3,7 @@ It should be used when the provider has no native way of solving your problem.
 
 A lambda is a nothing more than a function that takes two arguments.
 
-* `event` - The payload of which should be processed
+* `event` - The payload which can be processed
 * `context` - Information about configuration and metadata of the lambda
 
 In its simplest form a lambda can look like this:
