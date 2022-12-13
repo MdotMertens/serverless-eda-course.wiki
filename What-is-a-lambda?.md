@@ -19,3 +19,32 @@ def handler(event, context):
     print(event["message"])
     return True
 ```
+
+## Creating a lambda function through CDK
+
+```python
+from pathlib import Path
+
+from aws_cdk import Stack
+from aws_cdk import aws_lambda as lambda_
+from constructs import Construct
+
+
+class CustomerServiceStack(Stack):
+    def __init__(self, scope: Construct, construct_id: str, **kwargs) -> None:
+        super().__init__(scope, construct_id, **kwargs)
+
+        fn = lambda_.Function(
+            scope=self,
+            id="UserFunction",
+            code=lambda_.Code.from_asset(str(Path(__file__).parent / "lambdas")),
+            handler="user.handler",
+            runtime=lambda_.Runtime.PYTHON_3_9,
+        )
+```
+
+The in the most basic form the lambda takes three arguments besides its default construct arguments.
+
+* `code` - This parameter is the folder which gets zipped up and uploaded to S3 in order to store the code for execution
+* `handler` - Tells the lambda which file to use and which function to execute
+* `runtime` - Specifies the runtime of the lambda
